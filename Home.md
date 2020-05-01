@@ -2,7 +2,7 @@ Welcome to the routing_lab wiki!
 # Configuring Routers
 Before configuring the routers, you need to refer to the [topology](https://github.com/abazh/routing_lab/blob/master/Topology_Adjar2020.jpg). The scenario we suggest is to run OSPF on AS100, RIP on AS200, and iBGP on AS300, while eBGP for the inter-as networks. All routers are using a docker image based on [FRR](https://hub.docker.com/r/frrouting/frr). You also need to follow all preliminary commands as described in [README](https://github.com/abazh/routing_lab/blob/master/README.md)
 
-## Configuring OSPF and BGP on AS100 
+## Configuring OSPF and eBGP on AS100 
 There are 3 routers in this AS100: R1, R2, and BR01. There are also several network prefixes:
   * client1 = 10.10.1.0/24 as OSPF area 1 and client2 = 10.10.2.0/24 as OSPF area 2
   * router12 = 10.10.0.0/29, router1 = 10.10.0.8/29, and router2 = 10.10.0.16/29 as OSPF area 0
