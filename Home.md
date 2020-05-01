@@ -1,6 +1,6 @@
 Welcome to the routing_lab wiki!
 # Configuring Routers
-Before configuring the routers, you need to refer to the [topology](../blob/master/Topology_Adjar2020.jpg). The scenario we suggest is to run OSPF on AS100, RIP on AS200, and iBGP on AS300, while eBGP for the inter-as networks. All routers are using a docker image based on [FRR](https://hub.docker.com/r/frrouting/frr). You also need to follow all preliminary commands as described in [README](../blob/master/README.md)
+Before configuring the routers, you need to refer to the [topology](https://github.com/abazh/routing_lab/blob/master/Topology_Adjar2020.jpg). The scenario we suggest is to run OSPF on AS100, RIP on AS200, and iBGP on AS300, while eBGP for the inter-as networks. All routers are using a docker image based on [FRR](https://hub.docker.com/r/frrouting/frr). You also need to follow all preliminary commands as described in [README](https://github.com/abazh/routing_lab/blob/master/README.md)
 
 ## Configuring OSPF and BGP on AS100 
 There are 3 routers in this AS100: R1, R2, and BR01. There are also several network prefixes:
@@ -62,8 +62,8 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    > Press "Ctrl+d" button to end session on BR01
 6. Routes testing between clients C1 and C2:
    * `docker exec -it C1 traceroute -n C2`
-   > Remember, docker network using bridge mode always set default gateway on each connected container, don't forger to reset the default gateway on each client and each router
-   > upon successful configuration, your traceroute may show result like below
+   > Remember, docker network using bridge mode always set default gateway on each connected container, don't forger to reset the default gateway on each client and each router. You can refer to example command in [route_clean.sh](https://github.com/abazh/routing_lab/blob/master/route_clean.sh) or [route_clean.ps](https://github.com/abazh/routing_lab/blob/master/route_clean.sh)
+   > upon successful configuration, your traceroute may result like below
    * `traceroute to C2 (10.10.2.2), 30 hops max, 46 byte packets`
    * `1  10.10.1.254  0.030 ms  0.027 ms  0.029 ms`
    * `2  10.10.0.6  0.027 ms  0.029 ms  0.027 ms`
