@@ -7,7 +7,7 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
   * client1 = 10.10.1.0/24 as OSPF area 1 and client2 = 10.10.2.0/24 as OSPF area 2
   * router12 = 10.10.0.0/29, router1 = 10.10.0.8/29, and router2 = 10.10.0.16/29 as OSPF area 0
 
-1. Use your terminal console to access FRR console on each router:
+1. Use your terminal console to access FRR configuration console on each router:
    * `$ docker exec -it R1 vtysh`
    > if you are new to vtysh, please read FRR [User Guide](http://docs.frrouting.org/en/latest/)
    > to continue with steps 2 to 5 below, you must first enter each router by running the above command and change R1 or R2 or BR01 as needed
