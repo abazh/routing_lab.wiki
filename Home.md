@@ -21,7 +21,10 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `R1(config-router)# network 10.10.0.0/29 area 0`
    > defining network prefix for area 0 (backbone area)
    * `R1(config-router)# network 10.10.0.8/29 area 0`
-   > when you finished configuring all network prefixes attach to R1, you can end FRR configuration session and exit from the R1 container by typing "exit" several times or by pressing "Ctrl+d" button
+   * `R1(config-router)# exit`
+   * `R1(config)# exit`
+   * `R1# write`
+   > when you finished configuring all network prefixes attach to R1, you can end the configuration session and save the FRR configuration after typing "exit" several times, or if you just want to leave the session - press "Ctrl+d" button
 3. OSPF on router R2:
    > Similar to R1, you need to configure all network prefixes attach to R2 in OSPF
    * `R2# conf t`
@@ -31,6 +34,9 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `R2(config-router)# network 10.10.0.0/29 area 0`
    > defining network prefix for area 0 (backbone area)
    * `R2(config-router)# network 10.10.0.16/29 area 0`
+   * `R2(config-router)# exit`
+   * `R2(config)# exit`
+   * `R2# write`
    > Press "Ctrl+d" button to end session on R2
 4. OSPF on router BR01:
    > BR01 is the border router for AS100, you will also need to configure BGP in this router later
@@ -44,6 +50,9 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `BR01(config-router)# network 10.10.120.0/24 area 0`
    * `BR01(config-router)# redistribute bgp`
    > this is to redistribute routes from BGP to OSPF
+   * `BR01(config-router)# exit`
+   * `BR01(config)# exit`
+   * `BR01# write`
    > Press "Ctrl+d" button to end session on BR01
 5. BGP on router BR01:
    * `BR01# conf t`
@@ -58,7 +67,10 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `BR01(config-router-af)# network 10.10.0.0/24`
    * `BR01(config-router-af)# network 10.10.1.0/24`
    * `BR01(config-router-af)# network 10.10.2.0/24`
-   * `BR01(config-router)# redistribute bgp`
+   * `BR01(config-router-af)# exit`
+   * `BR01(config-router)# exit`
+   * `BR01(config)# exit`
+   * `BR01# write`
    > Press "Ctrl+d" button to end session on BR01
 6. Routes testing between clients C1 and C2:
    * `docker exec -it C1 traceroute -n C2`
