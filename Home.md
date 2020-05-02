@@ -24,7 +24,7 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `R1(config-router)# exit`
    * `R1(config)# exit`
    * `R1# write`
-   > when you finished configuring all network prefixes attach to R1, you can end the configuration session and save the FRR configuration after typing "exit" several times, or if you just want to leave the session - press "Ctrl+d" button
+   > when you finished configuring all network prefixes attach to R1, you can end the configuration session and save ("write" command) the FRR configuration after typing "exit" several times, or if you just want to leave the session - press "Ctrl+d" button
 3. OSPF on router R2:
    > Similar to R1, you need to configure all network prefixes attach to R2 in OSPF
    * `R2# conf t`
