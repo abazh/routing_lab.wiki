@@ -74,7 +74,7 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    > Press "Ctrl+d" button to end session on BR01
 6. Routes testing between clients C1 and C2:
    * `docker exec -it C1 traceroute -n C2`
-   > Remember, docker network using bridge mode always set default gateway on each connected container, don't forger to reset the default gateway on each client and each router. You can refer to example command in [route_clean.sh](https://github.com/abazh/routing_lab/blob/master/route_clean.sh) or [route_clean.ps](https://github.com/abazh/routing_lab/blob/master/route_clean.sh).
+   > Remember, docker network using bridge mode always set default gateway on each connected container, don't forger to reset the default gateway on each client and each router. You can refer to example command in [route_clean.sh](https://github.com/abazh/routing_lab/blob/master/route_clean.sh) or [route_clean.ps1](https://github.com/abazh/routing_lab/blob/master/route_clean.ps1).
    > Upon successful configuration, your traceroute may result like below
    * `traceroute to C2 (10.10.2.2), 30 hops max, 46 byte packets`
    * `1  10.10.1.254  0.030 ms  0.027 ms  0.029 ms`
