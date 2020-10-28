@@ -45,7 +45,6 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `BR01(config-router)# network 10.10.0.8/29 area 0`
    > BR01 will only serve OSPF area 0
    * `BR01(config-router)# network 10.10.0.16/29 area 0`
-   * `BR01(config-router)# network 10.10.0.16/29 area 0`
    * `BR01(config-router)# network 10.10.100.0/24 area 0`
    * `BR01(config-router)# network 10.10.120.0/24 area 0`
    * `BR01(config-router)# redistribute bgp`
