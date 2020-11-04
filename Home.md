@@ -10,7 +10,7 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
 1. Use your terminal console to access FRR configuration console on each router:
    * `$ docker exec -it R1 vtysh`
    > if you are new to vtysh, please read FRR [User Guide](http://docs.frrouting.org/en/latest/)
-   > to continue with steps 2 to 5 below, you must first enter each router by running the above command and change R1 or R2 or BR01 as needed
+   > to continue with steps 2 to 6 below, you must first enter each router by running the above command and change R1 or R2 or BR01 as needed
 2. OSPF on router R1:
    * `R1# configure terminal`
    > you can also an alias command such as **conf t**
@@ -82,7 +82,87 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    
 
 ## Configuring RIP and eBGP on AS200
-...
+1. Use your terminal console to access FRR configuration console on each router:
+   * `$ docker exec -it R3 vtysh`
+   > if you are new to vtysh, please read FRR [User Guide](http://docs.frrouting.org/en/latest/)
+   > to continue with steps 2 to 6 below, you must first enter each router by running the above command and change R3 or R4 or BR02 as needed
+2. RIP on router R3:
+   * `R3# configure terminal`
+   > you can also an alias command such as **conf t**
+   * `R3(config)# router rip`
+   > this is a start to configure RIP 
+   * `R3(config-router)# neighbor 10.10.4.14`
+   * `R3(config-router)# neighbor 10.10.4.6`
+   > defining RIP router neighbor, R3 has neighbors with BR02 and R4
+   * `R3(config-router)# network 10.10.5.0/24`
+   * `R3(config-router)# network 10.10.4.0/29`
+   * `R3(config-router)# network 10.10.4.8/29`
+   > defining connected prefixes for the interfaces to be activated in RIP routing
+   * `R3(config-router)# exit`
+   * `R3(config)# exit`
+   * `R3# write`
+   > when you finished configuring all network prefixes attach to R3, you can end the configuration session and save ("write" command) the FRR configuration after typing "exit" several times, or if you just want to leave the session - press "Ctrl+d" button
+3. RIP on router R4:
+   > Similar to R3, you need to configure all network prefixes attach to R4 in RIP
+   * `R4# conf t`
+   * `R4(config)# router rip`
+   > this is a start to configure RIP 
+   * `R4(config-router)# neighbor 10.10.4.22`
+   * `R4(config-router)# neighbor 10.10.4.2`
+   > defining RIP router neighbor, R4 has neighbors with BR02 and R3
+   * `R4(config-router)# network 10.10.6.0/24`
+   * `R4(config-router)# network 10.10.4.0/29`
+   * `R4(config-router)# network 10.10.4.16/29`
+   > defining connected prefixes for the interfaces to be activated in RIP routing
+   * `R4(config-router)# exit`
+   * `R4(config)# exit`
+   * `R4# write`
+   > Press "Ctrl+d" button to end session on R4
+4. RIP on router BR02:
+   > BR02 is the border router for AS200, you will also need to configure eBGP in this router later
+   * `BR02# conf t`
+   * `BR02(config)# router rip`
+   * `BR02(config-router)# neighbor 10.10.4.10`
+   * `BR02(config-router)# neighbor 10.10.4.18`
+   > defining RIP router neighbor, BR02 has neighbors with R3 and R4
+   * `BR02(config-router)# network 10.10.4.8/29`
+   * `BR02(config-router)# network 10.10.4.16/29`
+   > defining connected prefixes for the interfaces to be activated in RIP routing
+   * `BR02(config-router)# default-information originate`
+   > this is to send default route (0.0.0.0/0) from BR02 to all RIP routers in AS200
+   * `BR02(config-router)# exit`
+   * `BR02(config)# exit`
+   * `BR02# write`
+   > Press "Ctrl+d" button to end session on BR02
+5. BGP on router BR02:
+   * `BR02# conf t`
+   * `BR02(config)# router bgp 200`
+   > configure BGP in AS200
+   * `BR02(config-router)# no bgp ebgp-requires-policy`
+   > This is to disable the default filtering BGP policy, you still be able to do inbound or outbound policy
+   * `BR02(config-router)# neighbor 10.10.120.253 remote-as 100`
+   > eBGP peering with AS100 on peer router 10.10.120.253
+   * `BR02(config-router)# neighbor 10.10.200.253 remote-as 300`
+   > eBGP peering with AS300 on peer router 10.10.200.253
+   * `BR02(config-router)# address-family ipv4`
+   > Defining network prefixes to advertise to other ASes (100 and 300)
+   * `BR02(config-router-af)# network 10.10.4.0/24`
+   * `BR02(config-router-af)# network 10.10.5.0/24`
+   * `BR02(config-router-af)# network 10.10.6.0/24`
+   * `BR02(config-router-af)# exit`
+   * `BR02(config-router)# exit`
+   * `BR02(config)# exit`
+   * `BR02# write`
+   > Press "Ctrl+d" button to end session on BR02
+6. Routes testing between clients C5 and C6:
+   * `docker exec -it C5 traceroute -n C6`
+   > Remember, docker network using bridge mode network always set the default gateway on each connected container, don't forget to reset the default gateway on each client and each router. You can refer to example command in [route_clean.sh](https://github.com/abazh/routing_lab/blob/master/route_clean.sh) or [route_clean.ps1](https://github.com/abazh/routing_lab/blob/master/route_clean.ps1).
+   > Upon successful configuration, your traceroute may result like below
+   * `traceroute to C6 (10.10.6.2), 30 hops max, 46 byte packets`
+   * `1  10.10.5.254  0.004 ms  0.003 ms  0.002 ms`
+   * `2  10.10.4.6  0.002 ms  0.001 ms  0.002 ms`
+   * `3  10.10.6.2  0.002 ms  0.002 ms  0.002 ms`
+
 
 ## Configuring iBGP and eBGP on AS300 
 ... 
