@@ -43,12 +43,10 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `BR01# conf t`
    * `BR01(config)# router ospf`
    * `BR01(config-router)# network 10.10.0.8/29 area 0`
-   > BR01 will only serve OSPF area 0
    * `BR01(config-router)# network 10.10.0.16/29 area 0`
-   * `BR01(config-router)# network 10.10.100.0/24 area 0`
-   * `BR01(config-router)# network 10.10.120.0/24 area 0`
-   * `BR01(config-router)# redistribute bgp`
-   > this is to redistribute routes from BGP to OSPF
+   > BR01 will only serve OSPF area 0
+   * `BR01(config-router)# default-information originate always`
+   > this is to send default route (0.0.0.0/0) from BR01 to all OSPF routers in AS100
    * `BR01(config-router)# exit`
    * `BR01(config)# exit`
    * `BR01# write`
@@ -57,12 +55,14 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `BR01# conf t`
    * `BR01(config)# router bgp 100`
    > configure BGP in AS100
+   * `BR01(config-router)# no bgp ebgp-requires-policy`
+   > This is to disable the default filtering BGP policy, you still be able to do inbound or outbound policy
    * `BR01(config-router)# neighbor 10.10.100.253 remote-as 300`
    > eBGP peering with AS300 on peer router 10.10.100.253
    * `BR01(config-router)# neighbor 10.10.120.254 remote-as 200`
    > eBGP peering with AS200 on peer router 10.10.120.254
    * `BR01(config-router)# address-family ipv4`
-   > Defining network prefixes to be advertise to other ASes (100 and 200)
+   > Defining network prefixes to advertise to other ASes (100 and 200)
    * `BR01(config-router-af)# network 10.10.0.0/24`
    * `BR01(config-router-af)# network 10.10.1.0/24`
    * `BR01(config-router-af)# network 10.10.2.0/24`
