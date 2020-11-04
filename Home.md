@@ -257,8 +257,8 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `2  10.10.8.6  0.002 ms  0.001 ms  0.002 ms`
    * `3  10.10.10.2  0.002 ms  0.002 ms  0.001 ms`
 
-## Testing connectivity of clients between ASes
-    > Upon successful configuration, when we test with a traceroute from AS 100 to AS 300, the result may look like below
+## Testing the connectivity of clients between ASes
+   > Upon successful configuration, when we test with a traceroute from AS 100 to AS 300, the result may look like below
    * `docker exec -it C1 traceroute -n C10`
    * `traceroute to C10 (10.10.10.2), 30 hops max, 46 byte packets`
    * `1  10.10.1.254  0.004 ms  0.002 ms  0.002 ms`
@@ -267,7 +267,7 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
    * `4  10.10.8.18  0.002 ms  0.002 ms  0.002 ms`
    * `5  10.10.10.2  0.002 ms  0.001 ms  0.002 ms`
 
-    > Your traceroute result from AS 300 to AS 200 may look like below
+   > Your traceroute result from AS 300 to AS 200 may look like below
    * `docker exec -it C9 traceroute -n C6`
    * `traceroute to C6 (10.10.6.2), 30 hops max, 46 byte packets`
    * `1  10.10.9.254  0.004 ms  0.002 ms  0.002 ms`
