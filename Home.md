@@ -165,4 +165,94 @@ There are 3 routers in this AS100: R1, R2, and BR01. There are also several netw
 
 
 ## Configuring iBGP and eBGP on AS300 
-... 
+1. Use your terminal console to access FRR configuration console on each router:
+   * `$ docker exec -it R5 vtysh`
+   > if you are new to vtysh, please read FRR [User Guide](http://docs.frrouting.org/en/latest/)
+   > to continue with steps 2 to 6 below, you must first enter each router by running the above command and change R5 or R6 or BR03 as needed
+2. iBGP on router R5:
+   * `R5# configure terminal`
+   > you can also an alias command such as **conf t**
+   * `R5(config)# router bgp 300`
+   > this is a start to configure BGP 
+   * `R5(config-router)# neighbor 10.10.8.6 remote-as 300`
+   * `R5(config-router)# neighbor 10.10.8.14 remote-as 300`
+   > defining iBGP router neighbor using the same ASN 300, R5 has neighbors with BR03 and R6
+   * `R5(config-router)# network 10.10.8.0/29`
+   * `R5(config-router)# network 10.10.8.8/29`
+   * `R5(config-router)# network 10.10.9.0/24`
+   > defining connected prefixes for the interfaces to be activated in iBGP routing
+   * `R5(config-router)# neighbor 10.10.8.6 next-hop-self`
+   * `R5(config-router)# neighbor 10.10.8.14 next-hop-self`
+   > activating next-hop-self for iBGP
+   * `R5(config-router)# exit`
+   * `R5(config)# exit`
+   * `R5# write`
+   > when you finished configuring all network prefixes attach to R5, you can end the configuration session and save ("write" command) the FRR configuration after typing "exit" several times, or if you just want to leave the session - press "Ctrl+d" button
+3. iBGP on router R6:
+   > Similar to R4, you need to configure all network prefixes attach to R6 in BGP
+   * `R6# conf t`
+   * `R6(config)# router bgp 300`
+   > this is a start to configure BGP 
+   * `R6(config-router)# neighbor 10.10.8.2 remote-as 300`
+   * `R6(config-router)# neighbor 10.10.8.22 remote-as 300`
+   > defining iBGP router neighbor using the same ASN 300, R6 has neighbors with BR03 and R5
+   * `R6(config-router)# network 10.10.8.0/29`
+   * `R6(config-router)# network 10.10.8.16/29`
+   * `R6(config-router)# network 10.10.10.0/24`
+   > defining connected prefixes for the interfaces to be activated in iBGP routing
+   * `R6(config-router)# neighbor 10.10.8.2 next-hop-self`
+   * `R6(config-router)# neighbor 10.10.8.22 next-hop-self`
+   > activating next-hop-self for iBGP
+   * `R6(config-router)# exit`
+   * `R6(config)# exit`
+   * `R6# write`
+   > Press "Ctrl+d" button to end session on R6
+4. iBGP on router BR03:
+   > BR03 is the border router for AS300, you will also need to configure eBGP in this router later
+   * `BR03# conf t`
+   * `BR03(config)# router bgp 300`
+   > this is a start to configure BGP 
+   * `BR03(config-router)# neighbor 10.10.8.10 remote-as 300`
+   * `BR03(config-router)# neighbor 10.10.8.18 remote-as 300`
+   > defining iBGP router neighbor using the same ASN 300, R6 has neighbors with BR03 and R5
+   * `BR03(config-router)# network 10.10.8.0/24`
+   * `BR03(config-router)# network 10.10.9.0/24`
+   * `BR03(config-router)# network 10.10.10.0/24`
+   > defining connected prefixes for the interfaces to be activated in iBGP routing
+   * `BR03(config-router)# neighbor 10.10.8.10 next-hop-self`
+   * `BR03(config-router)# neighbor 10.10.8.10 default-originate`
+   * `BR03(config-router)# neighbor 10.10.8.18 next-hop-self`
+   * `BR03(config-router)# neighbor 10.10.8.18 default-originate`
+   > activating next-hop-self and also sending default route (0.0.0.0/0) from BR03 to all iBGP routers in AS300
+   * `BR03(config-router)# exit`
+   * `BR03(config)# exit`
+   * `BR03# write`
+   > Press "Ctrl+d" button to end session on BR03
+5. BGP on router BR03:
+   * `BR03# conf t`
+   * `BR03(config)# router bgp 300`
+   > configure BGP in AS300
+   * `BR03(config-router)# no bgp ebgp-requires-policy`
+   > This is to disable the default filtering BGP policy, you still be able to do inbound or outbound policy
+   * `BR03(config-router)# neighbor 10.10.100.254 remote-as 100`
+   > eBGP peering with AS100 on peer router 10.10.120.254
+   * `BR03(config-router)# neighbor 10.10.200.254 remote-as 200`
+   > eBGP peering with AS200 on peer router 10.10.200.254
+   * `BR03(config-router)# address-family ipv4`
+   > Defining network prefixes to advertise to other ASes (100 and 200)
+   * `BR03(config-router-af)# network 10.10.8.0/24`
+   * `BR03(config-router-af)# network 10.10.9.0/24`
+   * `BR03(config-router-af)# network 10.10.10.0/24`
+   * `BR03(config-router-af)# exit`
+   * `BR03(config-router)# exit`
+   * `BR03(config)# exit`
+   * `BR03# write`
+   > Press "Ctrl+d" button to end session on BR03
+6. Routes testing between clients C9 and C10:
+   * `docker exec -it C9 traceroute -n C10`
+   > Remember, docker network using bridge mode network always set the default gateway on each connected container, don't forget to reset the default gateway on each client and each router. You can refer to example command in [route_clean.sh](https://github.com/abazh/routing_lab/blob/master/route_clean.sh) or [route_clean.ps1](https://github.com/abazh/routing_lab/blob/master/route_clean.ps1).
+   > Upon successful configuration, your traceroute may result like below
+   * `traceroute to C10 (10.10.10.2), 30 hops max, 46 byte packets`
+   * `1  10.10.9.254  0.002 ms  0.001 ms  0.001 ms`
+   * `2  10.10.8.6  0.002 ms  0.001 ms  0.002 ms`
+   * `3  10.10.10.2  0.002 ms  0.002 ms  0.001 ms`
